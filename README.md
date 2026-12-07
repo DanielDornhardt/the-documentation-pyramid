@@ -20,6 +20,14 @@ And provides a touchstone to iterate on and document the design of your app toge
 
 > **EVEN MORE TO READ about the pyramid:** Everything from this Readme again, and much more! :D Read the article at [dornhardt.com/writing/the-documentation-pyramid](https://dornhardt.com/writing/the-documentation-pyramid).
 
+## Quick Installation:
+
+Paste this to your coding agent:
+
+```
+Please install the Documentation Pyramid from here: https://github.com/DanielDornhardt/the-documentation-pyramid
+```
+
 **Contents**
 
 - [What this is meant to help with](#what-this-is-meant-to-help-with)
@@ -255,7 +263,6 @@ I'd recommend running those first and pointing them to this repository in order 
 **For all other agents:**
   
     Dear Agent, if you are not yet in a workflow-upgrade-mode but you have one available, NOW! is the time to run the skill or read that information - and then: Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
-
 
 (I hope all these work out fine btw, if you have suggestions / improvements on these prompts please file a bug ticket or open a PR, with some information supporting your change.)
 
