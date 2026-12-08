@@ -25,7 +25,7 @@ And provides a touchstone to iterate on and document the design of your app toge
 Paste this to your coding agent:
 
 ```
-Please install the Documentation Pyramid from here: https://github.com/DanielDornhardt/the-documentation-pyramid
+Set up The Documentation Pyramid in this project: read and follow https://github.com/DanielDornhardt/the-documentation-pyramid/blob/main/INSTALL.md
 ```
 
 **Contents**
@@ -131,7 +131,7 @@ Because I feel this is more about the idea and a good initial structure to start
 
 See what works for you and change it, adapt it to your workflows as you see fit. The agents are really good with helping you with this.
 
-So our install instructions are almost all prose, with one or two additional helper tools and scripts for your agents to import this into your own project and make it your own.
+So our install instructions are almost all prose and a few example files, with one or two additional helper tools and scripts for your agents to import this into your own project and make it your own.
 
 For example, I have customized this for different projects. In one project, I have all my story files in here, too - an additional layer below the ADRs and actually I find them very useful as a simple place for agents and me to look at them again as a history of things that happened.
 
@@ -233,40 +233,16 @@ Think about things like: Working with git and the upstream repository; Running t
 
 **The documentation pyramid works best when it is integrated into your existing agentic workflow.**
 
+Everything is prepared for your agent our `INSTALL.md` file
+
+Paste this to your coding agent:
+
+```
+Set up The Documentation Pyramid in this project: read and follow https://github.com/DanielDornhardt/the-documentation-pyramid/blob/main/INSTALL.md
+```
+
 > [!NOTE]
-> By the way - it's simple to install as a human too. Just follow [INSTALL.md](INSTALL.md), or the short version below. It's all pretty simple, but that doesn't mean it's not cool! :)
-
-**If you use an agent to help you with the install, for best integration: Get help from your agentic framework.**
-
-If you're using an agentic framework you might have a skill that helps you extend, adapt, and find the right locations to integrate new steps into your existing workflow.
-
-I'd recommend running those first and pointing them to this repository in order to let them help you install and integrate the documentation pyramid into your system.
-
-### Example prompts for different agentic frameworks:
-
-[BMad Method](https://github.com/bmad-code-org/BMAD-METHOD): 
-
-    /bmad-help Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
-
-[Matt Pocock's skills](https://github.com/mattpocock/skills):
-    
-    /ask-matt Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow. 
-
-[OpenSpec](https://github.com/Fission-AI/OpenSpec/tree/main):
-
-    /opsx:propose Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
-
-[Superpowers](https://github.com/obra/superpowers) 
-
-    /using-superpowers Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.  
-
-**For all other agents:**
-  
-    Dear Agent, if you are not yet in a workflow-upgrade-mode but you have one available, NOW! is the time to run the skill or read that information - and then: Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
-
-(I hope all these work out fine btw, if you have suggestions / improvements on these prompts please file a bug ticket or open a PR, with some information supporting your change.)
-
-(Command names can differ with how a framework was installed and with your tool. For example, a skill installed as a Claude Code plugin is called with a prefix, like `/superpowers:using-superpowers`, and OpenSpec registers `/opsx-propose` in Cursor and GitHub Copilot. Use the equivalent in your setup.)
+> It's simple to check the install - or do it yourself - as a human too. Just follow [INSTALL.md](INSTALL.md), or the short version below. It's all pretty simple.
 
 ### Keeping the index current
 

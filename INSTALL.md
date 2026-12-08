@@ -12,6 +12,28 @@ This project creates the structure for the documentation pyramid, makes it known
 
 **This is what you should do.** Look through these instructions, work out how best to fit it into the project's established workflows, make a short plan, and talk it through with the user to confirm it.
 
+## 0. Pre-install-check: Load your workflow skills
+
+For agents:
+
+If the project you're installing this in is using an agentic framework you might have a skill that helps you extend, adapt, and find the right locations to integrate new steps into your existing workflow. Here are some examples, but try using the one YOU have available for this project. Examples:
+
+[BMad Method](https://github.com/bmad-code-org/BMAD-METHOD): /bmad-help Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
+
+[Matt Pocock's skills](https://github.com/mattpocock/skills): /ask-matt Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow. 
+
+[OpenSpec](https://github.com/Fission-AI/OpenSpec/tree/main): /opsx:propose Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
+
+[Superpowers](https://github.com/obra/superpowers) /using-superpowers Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.  
+
+**For all other agents:** Dear Agent, if you are not yet in a workflow-upgrade-mode but you have one available, NOW! is the time to run the skill or read that information - and then: Please help me integrate the documentation pyramid from https://github.com/DanielDornhardt/the-documentation-pyramid into our workflow.
+
+ I'd recommend running those first and pointing them to this repository in order to let them help you install and integrate the documentation pyramid into your system.
+
+(I hope all these work out fine btw, if you have suggestions / improvements on these prompts please file a bug ticket or open a PR, with some information supporting your change.)
+
+(Command names can differ with how a framework was installed and with your tool. For example, a skill installed as a Claude Code plugin is called with a prefix, like `/superpowers:using-superpowers`, and OpenSpec registers `/opsx-propose` in Cursor and GitHub Copilot. Use the equivalent in your setup.)
+
 ## 1. Create a directory for the docs
 
 Technical and development documentation: basically everything an engineering team needs.
