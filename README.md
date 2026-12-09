@@ -18,7 +18,7 @@ The Documentation Pyramid grows and improves with your codebase:
 
 And provides a touchstone to iterate on and document the design of your app together with your agents.
 
-> **EVEN MORE TO READ about the pyramid:** Why it works, how it fits into your planning and review workflow, and how it came to be. :D Read the article at [dornhardt.com/writing/the-documentation-pyramid](https://dornhardt.com/writing/the-documentation-pyramid).
+> **EVEN MORE TO READ about the pyramid:** Why it works, how it fits into your planning and review workflow, and how it came to be. Read the article at [dornhardt.com/writing/the-documentation-pyramid](https://dornhardt.com/writing/the-documentation-pyramid).
 
 ## Quick Installation
 
