@@ -18,9 +18,9 @@ The Documentation Pyramid grows and improves with your codebase:
 
 And provides a touchstone to iterate on and document the design of your app together with your agents.
 
-> **EVEN MORE TO READ about the pyramid:** Everything from this Readme again, and much more! :D Read the article at [dornhardt.com/writing/the-documentation-pyramid](https://dornhardt.com/writing/the-documentation-pyramid).
+> **EVEN MORE TO READ about the pyramid:** Why it works, how it fits into your planning and review workflow, and how it came to be. :D Read the article at [dornhardt.com/writing/the-documentation-pyramid](https://dornhardt.com/writing/the-documentation-pyramid).
 
-## Quick Installation:
+## Quick Installation
 
 Paste this to your coding agent:
 
@@ -28,24 +28,21 @@ Paste this to your coding agent:
 Set up The Documentation Pyramid in this project: read and follow https://github.com/DanielDornhardt/the-documentation-pyramid/blob/main/INSTALL.md
 ```
 
+> [!NOTE]
+> **for Agents:**
+> If you want to help your human or project to set this up, follow the instructions in
+> [INSTALL.md](INSTALL.md).
+
 **Contents**
 
 - [What this is meant to help with](#what-this-is-meant-to-help-with)
 - [Behold, the documentation pyramid](#behold-the-documentation-pyramid)
-- [Wavelet Architecture](#wavelet-architecture)
-- [Installation style & Mix and match for your project(s)](#installation-style--mix-and-match-for-your-projects)
-- [Documentation viewer](#documentation-viewer)
-- [Advantages of the documentation pyramid](#advantages-of-the-documentation-pyramid)
-- [How this helps us find what we need](#how-this-helps-us-find-what-we-need)
-- [The different levels in a few nutshells](#the-different-levels-in-a-few-nutshells)
-	- [Layer 1 - the vision layer](#layer-1---the-vision-layer)
-	- [Layer 2 - the architecture](#layer-2---the-architecture)
-	- [Layer 3 - individual modules](#layer-3---individual-modules)
-	- [Layer 4: Operations](#layer-4-operations)
-- [Installation Instructions](#installation-instructions)
-	- [Example prompts for different agentic frameworks:](#example-prompts-for-different-agentic-frameworks)
-	- [Keeping the index current](#keeping-the-index-current)
+- [The layers and file layout](#the-layers-and-file-layout)
+	- [How agents read it](#how-agents-read-it)
+- [Installation Steps](#installation-steps)
 	- [The short version](#the-short-version)
+	- [Keeping the index current](#keeping-the-index-current)
+- [Documentation viewer](#documentation-viewer)
 - [FAQ](#faq)
 - [Like and subscribe!](#like-and-subscribe-)
 - [Licence and credits](#licence-and-credits)
@@ -59,18 +56,21 @@ This is in addition to, not a replacement for
 
 We're talking _technical documentation_ for a software project.
 
+Agents need to be able to derive the appropriate context for their tasks while working on a software product. And they need to be able to construct this fresh for every new session.
+
+Humans need to be able to understand and review the architecture and the implementation of the software as it gets written by their agents, as well as a way to be able to review and understand changes to the system.
+
+So this is where these two meet - as a well-kept, concise and helpful documentation, as part of the repository, and always representing the current state at the time of commit.
+
 > [!NOTE]
 > This could _probably_ also be used for other kinds of documentation too... If you try that, please feel free to reach out and drop us a note - can be a PR for example - on how it went and what could be improved, ok? Thank you! :) 
 
-
-> [!NOTE]
-> **for Agents:**
-> If you want to help your human or project to set this up, follow the instructions in
-> [INSTALL.md](INSTALL.md).
-
-
 ## Behold, the documentation pyramid
 
+![The documentation pyramid as bricks: one L1 vision brick, two L2 architecture bricks, three L3 module bricks and four L4 operations bricks, a glossary column beside all four layers, and a wall of optional ADR bricks below](images/pyramid-bricks.webp)
+
+<details>
+<summary>The same pyramid as text</summary>
 
 ```
                                 +-------------------+
@@ -96,6 +96,8 @@ We're talking _technical documentation_ for a software project.
 
 ```
 
+</details>
+
 >Egyptian pyramid seal of approval:
 >
 > ![Egyptian pyramid seal of approval](images/img.png)
@@ -103,7 +105,7 @@ We're talking _technical documentation_ for a software project.
 > "I am Egyptian and I approve this pyramid scheme."
 > (Picture used with permission of the ~~pharao~~ friend in the costume.)
 
-## Wavelet Architecture
+## The layers and file layout
 
 Docs follow a wavelet model — progressive refinement like image compression.
 
@@ -111,62 +113,17 @@ Docs follow a wavelet model — progressive refinement like image compression.
 - **L2** (`L2-architecture.md`) — CTO whiteboard. Tech stack, subsystems, data flow. Read, as applicable, before implementation work.
 - **L3** (`L3-modules.md`) — Module deep dives. How each technical piece works. Read when working in a specific module.
 - **L4** (`L4-operations.md`) — Operations. Git workflow, testing, dev setup, deployment, debugging. Read when you need process guidance.
-- **Glossary** (optional) — Domain language. Should probably be read by all agents.
+- **Glossary** (optional) — Domain language, as a `## Glossary` section in L2. Cross-cutting: should probably be read by all agents.
 - **ADRs** — Historical decision records. Read when asking "why not X?"
 
 Each layer is one or more files, containing one or more individual "documents". Documents are the individual chapters of documentation in our Pyramid documentation structure.
 
 > [!NOTE]
-> We start each layer as a single markdown file so it's easier for humans to read instead of having to browse a bunch of individual tiny files. Once individual pieces of the documentation grow big enough to warrant their own file (> 100 lines) they move to the layer's folder as a single markdown file.
-
-A document that outgrows about 100 lines moves into its own file in the layer folder (`L3-modules/<name>.md`).
+> We start each layer as a single markdown file so it's easier for humans to read instead of having to browse a bunch of individual tiny files. Once individual pieces of the documentation grow big enough to warrant their own file (> 100 lines) they move to the layer's folder as a single markdown file (`L3-modules/<name>.md`).
 
 Each layer is independently useful. No layer requires a lower layer to make sense.
 
-## Installation style & Mix and match for your project(s)
-
-I chose a very basic instruction-based installation method on purpose.
-
-Because I feel this is more about the idea and a good initial structure to start from. But from then on, you should make it your own for your own project.
-
-See what works for you and change it, adapt it to your workflows as you see fit. The agents are really good with helping you with this.
-
-So our install instructions are almost all prose and a few example files, with one or two additional helper tools and scripts for your agents to import this into your own project and make it your own.
-
-For example, I have customized this for different projects. In one project, I have all my story files in here, too - an additional layer below the ADRs and actually I find them very useful as a simple place for agents and me to look at them again as a history of things that happened.
-
-## Documentation viewer
-
-The [Documentation Pyramid Viewer](https://github.com/DanielDornhardt/the-documentation-pyramid-viewer) is a small, dependency-free viewer for a pyramid. It shows your documents in two variants:
-
-- A pyramid view: the layers as a picture of bricks (for the kicks!),
-- As more traditional tree-style browser.
-
-And it can also export them as HTML and markdown.
-A light and a dark style are included - apply your own project's components and style for taste!
-
-
-<img src="images/viewer-pyramid-metal.png" alt="The Lua sample pyramid in the viewer, metal skin" width="335"> <img src="images/viewer-pyramid-light.png" alt="A sample pyramid in the viewer, light skin" width="346">
-
-Two finished examples are in [`samples/`](samples/README.md) (I've run an [included brownfield analysis step](./skills/code-module-deep-dive/SKILL.md)  on the Lua interpreter and a recent NetHack commit (best game ever?!)), ready to open in the viewer.  
-
-They were written in a single session from one snapshot of each project; a pyramid that grows with your project should end up richer.
-
-**Live demos**, with a skin switcher: [NetHack](https://dornhardt.com/pyramid/nethack/) and [Lua](https://dornhardt.com/pyramid/lua/).
-
-## Advantages of the documentation pyramid
-
-Agents need to be able to derive the appropriate context for their tasks while working on a software product. And they need to be able to construct this fresh for every new session.
-
-Humans need to be able to understand and review the architecture and the implementation of the software as it gets written by their agents, as well as a way to be able to review and understand changes to the system.
-
-So this is where these two meet - as a well-kept, concise and helpful documentation, as part of the repository, and always representing the current state at the time of commit. 
-
-## How this helps us find what we need
-
-The idea is reminiscent of a few things:
-- **a zoomed out vs. a detailed view**, if you look from the top of the pyramid down.
-- **a progressively loaded image file** (eg. **JPEG or wavelet compression**): each layer further down reveals more detail, so you can zoom in strategically on the areas that matter.
+### How agents read it
 
 The planner, or the agent itself, decides which parts of the documentation, in what detail, help with the current task.
 
@@ -183,70 +140,21 @@ Each layer down the pyramid reveals additional details and practical scripts nec
 
 Agents will always see the big picture and goal of the company or project, and they'll always receive a concise routing table of all the available documentation from the index.md file, with one line per module.
 
-
-## The different levels in a few nutshells
-
-### Layer 1 - the vision layer 
-
-The product as a whole. What is being built.
-
-WE BELIEVE in the autonomy of both man and agent to know WHAT and WHY they are doing what they are doing. It just helps everybody to be on the same team and work for the same goals.
-
-Compare eg. Toyota's philosophy: Every worker is responsible for the quality and success of each product and the company as a whole.
-
-
-### Layer 2 - the architecture
-
-The system displayed in an abstract fashion, as a system built from different parts, and how those parts connect. These parts also work as a map for the next layer, the modules.
-
-### Layer 3 - individual modules
-
-Each module gets documented here, as a section of `L3-modules.md` (or its own file once it outgrows about 100 lines; the module's `##` heading and its `###` sections stay the same in both places), so humans and agents can design and implement with clarity while keeping tabs on the process. It should hold everything relevant for that module, for example:
-
-- the concepts and ideas behind the implementation
-- schemas and diagrams
-- important files and processes
-- potential footguns to avoid
-
-
-> [!NOTE]
-> **Pro-Tips:**
-> 1. Prepare these details, diagrams and schemas during the planning process, **before** the implementation.
-> 2. Allow the agents to verify the modules' workings **during** the implementation.
-> 3. Let them add these finalized diagrams and schemas to the documentation pyramid **after** the implementation.
-
-Then wrap it all with a bow in a nice commit and ship it all: code, docs and everything! :)
-
-
-### Layer 4: Operations 
-
-And finally, once we want to get our hands dirty: Here are the additional resources and instructions to handle different parts of the system to keep the work being done consistently.
-
--> This helps in keeping the quality and the output consistent while documenting important processes for the team.
-
-(Ever had your e2e agent find yet ANOTHER great way to launch the project and a browser window to check the app's output? 😂)
-
-Think about things like: Working with git and the upstream repository; Running the test suite; setting up the dev environment; cleanup tasks; provisioning servers; etc etc.
-
-
-## Installation Instructions
+## Installation Steps
 
 **The documentation pyramid works best when it is integrated into your existing agentic workflow.**
 
-Everything is prepared for your agent our `INSTALL.md` file
+I chose a very basic instruction-based installation method on purpose.
 
-Paste this to your coding agent:
+Because I feel this is more about the idea and a good initial structure to start from. But from then on, you should make it your own for your own project.
 
-```
-Set up The Documentation Pyramid in this project: read and follow https://github.com/DanielDornhardt/the-documentation-pyramid/blob/main/INSTALL.md
-```
+See what works for you and change it, adapt it to your workflows as you see fit. The agents are really good at helping you with this. Ideas for extra layers (ADRs, story files) are in the [article](https://dornhardt.com/writing/the-documentation-pyramid).
 
-> [!NOTE]
-> It's simple to check the install - or do it yourself - as a human too. Just follow [INSTALL.md](INSTALL.md), or the short version below. It's all pretty simple.
+So our install instructions are almost all prose and a few example files, with one or two additional helper tools and scripts for your agents to import this into your own project and make it your own.
 
-### Keeping the index current
+Everything for your agent to help you set up your Documentation Pyramid is prepared in our `INSTALL.md` file.
 
-The routing table in `index.md` is generated: `tools/refresh-pyramid.js` (one file, Node 20.11 or later, no dependencies) regenerates the marker blocks from the documents and reports problems with the fix for each (one home per module, no folder indexes, bylines of at most 100 characters, sections over 100 lines). It never edits a document; agents fix what it reports by hand. Agents run it once when their doc edits are finished. The skill in `skills/refresh-pyramid/` helps them when the report is long. An optional second skill, `skills/code-module-deep-dive/`, digs into the code of one module and returns findings in a file (design ideas, principles, traps, wrong claims in the docs) for a technical writer to integrate. See [INSTALL.md](INSTALL.md).
+**But** if you want to understand what will be installed into your system, you can either read the full [INSTALL.md](INSTALL.md) file yourself or read the simplified steps below for a tl;dr of what's going to happen:
 
 ### The short version
 
@@ -259,6 +167,27 @@ The routing table in `index.md` is generated: `tools/refresh-pyramid.js` (one fi
 
 The full, step-by-step instructions (written for agents, fine for humans too) are in **[INSTALL.md](INSTALL.md)**.
 
+### Keeping the index current
+
+The routing table in `index.md` is generated: `tools/refresh-pyramid.js` (one file, Node 20.11 or later, no dependencies) regenerates the marker blocks from the documents and reports problems with the fix for each (one home per module, no folder indexes, bylines of at most 100 characters, sections over 100 lines). It never edits a document; agents fix what it reports by hand. Agents run it once when their doc edits are finished. The skill in `skills/refresh-pyramid/` helps them when the report is long. An optional second skill, `skills/code-module-deep-dive/`, digs into the code of one module and returns findings in a file (design ideas, principles, traps, wrong claims in the docs) for a technical writer to integrate. See [INSTALL.md](INSTALL.md).
+
+## Documentation viewer
+
+The [Documentation Pyramid Viewer](https://github.com/DanielDornhardt/the-documentation-pyramid-viewer) is a small, dependency-free viewer for a pyramid. It shows your documents in two variants:
+
+- A pyramid view: the layers as a picture of bricks (for the kicks!),
+- As a more traditional tree-style browser.
+
+And it can also export them as HTML and markdown.
+A light and a dark style are included - apply your own project's components and style for taste!
+
+<img src="images/viewer-pyramid-metal.png" alt="The Lua sample pyramid in the viewer, metal skin" width="335"> <img src="images/viewer-pyramid-light.png" alt="A sample pyramid in the viewer, light skin" width="346">
+
+Two finished examples are in [`samples/`](samples/README.md) (I've run an [included brownfield analysis step](./skills/code-module-deep-dive/SKILL.md) on the Lua interpreter and a recent NetHack commit (best game ever?!)), ready to open in the viewer.
+
+They were written in a single session from one snapshot of each project; a pyramid that grows with your project should end up richer.
+
+**Live demos**, with a skin switcher: [NetHack](https://dornhardt.com/pyramid/nethack/) and [Lua](https://dornhardt.com/pyramid/lua/).
 
 ## FAQ
 
@@ -268,7 +197,9 @@ A: No.
 
 ![Pyramid Layer Cake](images/pyramid-final-4.jpg)
 
-## Like and subscribe! :) 
+More questions, such as "won't this cost more tokens?", are answered in the [article](https://dornhardt.com/writing/the-documentation-pyramid).
+
+## Like and subscribe! :)
 
 If you like The Documentation Pyramid and you feel that it helps (or will help) with your projects, I'd be very happy if you would share this with other people you like and if you'd like to star this repo, that'd make me very happy too.
 

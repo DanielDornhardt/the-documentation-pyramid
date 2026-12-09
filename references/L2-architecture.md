@@ -47,6 +47,19 @@
 
 {How they relate. Not a full schema. Start with a diagram if it helps.}
 
+## Glossary
+
+{One sentence on the domain words this project defines once, for team, docs and code.}
+
+<!-- Cross-cutting, but its home is L2. Think Domain Driven Design -> ubiquitous language. Covers the business domain, and only that; no general programming terms. One sentence per definition. Notes stay empty unless a disambiguation matters. Alphabetical. Delete this section if the project keeps no glossary. -->
+
+<!-- The two rows below are examples. Delete them and add the project's own terms. -->
+
+| Term | Definition | Notes |
+|---|---|---|
+| Account (example) | The paying entity that owns subscriptions and invoices. | Not the sign-in identity: that is `User`. Always name the context. |
+| Booking (example) | A confirmed reservation of one time slot with one host. | |
+
 ## Key decisions
 
 {One sentence on the big decisions.}

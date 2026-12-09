@@ -50,6 +50,7 @@
 <li><a href="L2-architecture.html#extension-points">Extension points</a></li>
 <li><a href="L2-architecture.html#trust-and-safety-boundaries">Trust and safety boundaries</a></li>
 <li><a href="L2-architecture.html#outside-interfaces">Outside interfaces</a></li>
+<li><a href="L2-architecture.html#glossary">Glossary</a></li>
 </ul></li>
 <li class="tree-layer"><p class="layer-label"><a href="L3-modules.html">L3 Modules</a></p>
 <ul class="tree-headings">
@@ -215,6 +216,79 @@
 <li>File formats: save, bones, level files, record and logfile, the <code>dlb</code> data library (<code>util/dlb_main.c</code>).</li>
 <li>Library build: <code>sys/libnh/</code> produces <code>libnethack.a</code> or a WebAssembly module for other programs.</li>
 </ul>
+<h2 id="glossary">Glossary</h2>
+<p>The project's domain words, defined once, in the language the team, the docs and the code share. Covers the game domain and the project's own build vocabulary, not general programming terms. Alphabetical.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bones</td>
+<td>A saved level of a dead hero that a later game can load, with the corpse and its items.</td>
+<td><code>src/bones.c</code>.</td>
+</tr>
+<tr>
+<td>DevTeam</td>
+<td>The NetHack maintainers.</td>
+<td></td>
+</tr>
+<tr>
+<td>DLB</td>
+<td>The data librarian: one archive file for the read-only files in <code>dat/</code>.</td>
+<td>Tool in <code>util/dlb_main.c</code>; reader in <code>src/dlb.c</code>.</td>
+</tr>
+<tr>
+<td>Glyph</td>
+<td>An integer that stands for one thing the map can show.</td>
+<td><code>include/display.h</code>. Not a character: a window port maps it to a character or tile.</td>
+</tr>
+<tr>
+<td>Hints file</td>
+<td>A file under <code>sys/unix/hints/</code> that sets Makefile variables for a platform.</td>
+<td>Read by <code>sys/unix/setup.sh</code>.</td>
+</tr>
+<tr>
+<td>Hero</td>
+<td>The player's character, <code>struct you</code>, global <code>u</code>; also a <code>struct monst</code>, <code>gy.youmonst</code>.</td>
+<td>Docs say &quot;hero&quot; for the in-game character; some code comments say &quot;player&quot;.</td>
+</tr>
+<tr>
+<td>Ledger</td>
+<td>The running number of a level across all dungeons.</td>
+<td><code>src/dungeon.c</code>. Not the same as depth or <code>level_difficulty()</code>.</td>
+</tr>
+<tr>
+<td>Playground</td>
+<td>The directory where an installed game keeps its data, saves and scores.</td>
+<td><code>HACKDIR</code> in hints files.</td>
+</tr>
+<tr>
+<td>Special level</td>
+<td>A level built from a Lua script rather than random rooms.</td>
+<td>Listed in <code>dat/dungeon.lua</code>. May be flipped at random unless the script says <code>noflip</code>.</td>
+</tr>
+<tr>
+<td>Sysconf</td>
+<td>The system-wide configuration file.</td>
+<td><code>sys/unix/sysconf</code>; read by <code>src/sys.c</code>.</td>
+</tr>
+<tr>
+<td>Window port</td>
+<td>A user interface implementing <code>struct window_procs</code>.</td>
+<td><code>win/</code>. Also called window system or interface.</td>
+</tr>
+<tr>
+<td>Wizard mode</td>
+<td>The debug mode that allows testing commands.</td>
+<td>Started with <code>-D</code>; also <code>#wizloadlua</code> etc.</td>
+</tr>
+</tbody>
+</table>
 
 </article>
 </main>

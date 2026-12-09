@@ -12,7 +12,7 @@ Docs follow a wavelet model: progressive refinement, like image compression. Eac
 - **L2** (`L2-architecture.md`): CTO whiteboard. Tech stack, subsystems, data flow, data model. Read before implementation work.
 - **L3** (`L3-modules.md`): Module deep dives. How each technical piece works. Read when working in a specific module.
 - **L4** (`L4-operations.md`): Operations. Build, run, testing, debugging, change recipes, release. Read when you need process guidance.
-- **Glossary** (`Glossary.md`): Domain language. Should probably be read by all agents.
+- **Glossary** (`L2-architecture.md`, its `## Glossary` section): Domain language. Cross-cutting: should probably be read by all agents.
 
 ## How to read it
 
@@ -53,7 +53,8 @@ Every module has one row: its name, where it lives (a file, or a file with a sec
 | Subsystems | `L2-architecture.md#subsystems` (line 29) | The interpreter has about nine parts, listed here from the outside in; each has a module in L3. |
 | Data flow | `L2-architecture.md#data-flow` (line 55) | Source text becomes a closure; running it calls back into the C API and the libraries. |
 | Data model | `L2-architecture.md#data-model` (line 80) | Every value is a TValue: a type tag plus a payload. |
-| Key decisions | `L2-architecture.md#key-decisions` (line 96) | No decision records exist for this snapshot. |
+| Glossary | `L2-architecture.md#glossary` (line 96) | The project's domain words, defined once, in the language the source, the manual and these docs share. |
+| Key decisions | `L2-architecture.md#key-decisions` (line 116) | No decision records exist for this snapshot. |
 
 <!-- pyramid:end L2-architecture -->
 

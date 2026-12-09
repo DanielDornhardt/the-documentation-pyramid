@@ -47,12 +47,11 @@ The `references/` folder of this repo mirrors the docs directory you are about t
     references/                          ->  <docs>/
       index.md                               the central dispatch: agent instructions, plus the routing table
       L1-vision.md                           Layer 1: the vision (one file, stays under 100 lines)
-      L2-architecture.md                     Layer 2: the architecture
+      L2-architecture.md                     Layer 2: the architecture, with an optional "## Glossary" section: a DDD-style ubiquitous language glossary. Recommended if your team / agents don't have one yet.
       L3-modules.md                          Layer 3: one "##" section per module
       L4-operations.md                       Layer 4: one "##" section per operations topic
       L2-architecture/  L3-modules/          empty folders (each holds a .gitkeep), see below
       L4-operations/
-      Glossary.md                            optional: a DDD-style ubiquitous language glossary. Recommended if your team / agents don't have one yet.
       house-style.md                         optional: the rules for how to keep the docs tidy and how to write. Use it if you don't have a better tech-writer skill or instructions.
       adr/  (no template)                    optional: decision records, one file per decision. Add it if you want ADRs and have no good place for them. Otherwise just reference the ADRs in index.md and point the agents there.
 
@@ -60,7 +59,7 @@ The `references/` folder of this repo mirrors the docs directory you are about t
 
 - **One file per layer** at the base level of the docs: `L1-vision.md`, `L2-architecture.md`, `L3-modules.md`, `L4-operations.md`. A "document" is the unit an agent reads: a topic in L1 or L2 (one `##` heading), a module in L3, an operations topic in L4.
 - **The 100-line break-out rule.** When a section grows past about 100 lines, move it to its own file in the layer folder (`L3-modules/<name>.md`) and **delete it from the layer file**. Nothing is left behind, no summary, no pointer. The routing table in `index.md` points to the new file. That is why `L2-architecture/`, `L3-modules/` and `L4-operations/` exist from the start, each holding only a `.gitkeep` so git keeps the empty folder. Delete the `.gitkeep` when you add the first real file. L1 gets no folder: it stays under 100 lines.
-- **Heading levels are the same everywhere.** A layer file has one `#`, the layer title. Every module is a `##`, and its sections are `###`. A broken-out file has no `#`: it starts at the module's `##` heading, and its sections stay `###`. Moving a module between the layer file and the folder is a cut and paste; no level changes. Other documents (`index.md`, `Glossary.md`, `house-style.md`, decision records in `adr/`) are ordinary documents with one `#`.
+- **Heading levels are the same everywhere.** A layer file has one `#`, the layer title. Every module is a `##`, and its sections are `###`. A broken-out file has no `#`: it starts at the module's `##` heading, and its sections stay `###`. Moving a module between the layer file and the folder is a cut and paste; no level changes. Other documents (`index.md`, `house-style.md`, decision records in `adr/`) are ordinary documents with one `#`.
 
   | Where | Module title | Section |
   |---|---|---|
@@ -80,7 +79,7 @@ Before you call the first pass done, look at the project for each topic below. I
 - **L2:** the main parts and how they fit, with a diagram (nearly always worth it here); data flow; core data structures; state (what is saved, what is lost on exit, where it lives); configuration layers (build time, run time, environment); extension points (plugins, hooks, scripting, an API for modules); trust and safety boundaries (sandbox, untrusted input, permissions); outside interfaces (protocols, CLI, file formats).
 - **L3:** one module per cohesive subsystem, each saying where it lives and what is special about it, plus the idea behind it and one relevant trap only where they apply; where to start reading (entry points).
 - **L4:** build and its options; run; test, and what CI covers and, just as useful, what it does not run; debug; release and packaging; security and deployment settings; contribution rules only where the repository has non-obvious ones; change recipes (what to touch to do X, and what silently breaks).
-- **Glossary:** look for an existing glossary and point to it from the index, or move it over if the owner agrees; otherwise collect the domain terms that appear in more than one document.
+- **Glossary:** look for an existing glossary and point to it from the index, or move it into the `## Glossary` section of `L2-architecture.md` if the owner agrees; otherwise collect the domain terms that appear in more than one document.
 
 Match the topics to the kind of project: a service adds interface contracts, data models, authentication and deployment; a library adds the public interface, versioning and extension points; a command-line tool adds commands and configuration; a game adds content and data files, the save format and modding hooks; an application with a screen adds component structure and state handling.
 
@@ -161,7 +160,7 @@ You have an existing system, and a great _new_ documentation system next to it. 
 - **Seed it**, so we get off to a good start, and
 - if there is existing documentation, in the project or outside it, **find it and consolidate it**: howtos, scripts and helpers, explanations, architecture notes, diagrams, decision records. Anything that leads to a **current and useful** description of the system.
 
-Fill out the pyramid (and the optional Glossary), using "First pass: what to look for" in step 2 as the coverage check. Level 3 modules should use the same words as the modules in Level 2, where possible. Then run the refresh tool to fill the routing table.
+Fill out the pyramid (and the optional Glossary section in L2), using "First pass: what to look for" in step 2 as the coverage check. Level 3 modules should use the same words as the modules in Level 2, where possible. Then run the refresh tool to fill the routing table.
 
 **Make a plan** for how to integrate the existing docs. Should they be dissolved and migrated into the pyramid? My suggestion is yes: **one single source of truth**. If other things need the docs, or you want forward references in the old locations, so be it - but I recommend trying to commit to the new structure.
 

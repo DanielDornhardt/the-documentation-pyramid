@@ -12,7 +12,7 @@ Docs follow a wavelet model: progressive refinement, like image compression. Eac
 - **L2** (`L2-architecture.md`): CTO whiteboard. Tech stack, subsystems, data flow. Read before implementation work.
 - **L3** (`L3-modules.md`): Module deep dives. How each technical piece works. Read when working in a specific module.
 - **L4** (`L4-operations.md`): Operations. Git workflow, testing, dev setup, deployment, debugging. Read when you need process guidance.
-- **Glossary** (`Glossary.md`): Domain language. Should probably be read by all agents.
+- **Glossary** (`L2-architecture.md`, its `## Glossary` section): Domain language. Cross-cutting: should probably be read by all agents.
 
 ## How to read it
 
@@ -59,6 +59,7 @@ Every module has one row: its name, where it lives (a file, or a file with a sec
 | Extension points | `L2-architecture.md#extension-points` (line 129) | New window systems, sound libraries and Lua scripts plug in without touching the core. |
 | Trust and safety boundaries | `L2-architecture.md#trust-and-safety-boundaries` (line 138) | Lua scripts run in a sandbox; save and bones files are trusted input, with some checks. |
 | Outside interfaces | `L2-architecture.md#outside-interfaces` (line 147) | The game has a command line, config files, data files and an optional library build. |
+| Glossary | `L2-architecture.md#glossary` (line 155) | The project's domain words, defined once, in the language the team, the docs and the code share. |
 
 <!-- pyramid:end L2-architecture -->
 

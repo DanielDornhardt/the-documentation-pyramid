@@ -43,6 +43,7 @@
 <li><a href="L2-architecture.html#scenario">Scenario</a></li>
 </ul></li>
 <li><a href="L2-architecture.html#data-model">Data model</a></li>
+<li><a href="L2-architecture.html#glossary">Glossary</a></li>
 <li><a href="L2-architecture.html#key-decisions">Key decisions</a></li>
 </ul></li>
 <li class="tree-layer"><p class="layer-label"><a href="L3-modules.html">L3 Modules</a></p>
@@ -148,6 +149,84 @@ Collectable objects: TString, Table, LClosure/CClosure, UpVal, Udata, Proto, lua
 </code></pre>
 <p>The payload is a number, a light pointer or a pointer to a collectable object. Inside a table's array part the payload and the tag are stored apart, so an array slot is not a <code>TValue</code>.</p>
 <p><code>Proto</code> holds code, constants, upvalue descriptions and debug information; an <code>LClosure</code> is a <code>Proto</code> plus its <code>UpVal</code>s. See <code>lobject.h</code> and <code>lstate.h</code>.</p>
+<h2 id="glossary">Glossary</h2>
+<p>The project's domain words, defined once, in the language the source, the manual and these docs share. Covers Lua implementation terms only. One sentence per definition. Alphabetical.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barrier</td>
+<td>Code that keeps the collector's invariant when a collectable value is stored into an already marked object.</td>
+<td>Two kinds: forward (<code>luaC_barrier</code>) and back (<code>luaC_barrierback</code>); see <code>lgc.h</code> and <code>lgc.c</code>.</td>
+</tr>
+<tr>
+<td>CallInfo</td>
+<td>The record of one active function call on a thread.</td>
+<td><code>lstate.h</code>. The list also holds unused cached entries after the active one.</td>
+</tr>
+<tr>
+<td>Chunk</td>
+<td>A unit of code loaded at once, as source text or as a precompiled binary.</td>
+<td></td>
+</tr>
+<tr>
+<td>Closure</td>
+<td>A function value: a <code>Proto</code> plus its upvalues (<code>LClosure</code>), or a C function plus its upvalues (<code>CClosure</code>).</td>
+<td></td>
+</tr>
+<tr>
+<td>Collectable</td>
+<td>An object the garbage collector manages: strings, tables, closures, userdata, upvalues, prototypes and threads.</td>
+<td><code>GCObject</code> in <code>lobject.h</code>.</td>
+</tr>
+<tr>
+<td>Light userdata</td>
+<td>A raw C pointer stored as a value; it is not collectable.</td>
+<td>Not the same as full userdata.</td>
+</tr>
+<tr>
+<td>Metamethod</td>
+<td>A function stored under a special key (such as <code>__index</code>) in a metatable that changes how a value behaves.</td>
+<td>Called a tag method (<code>ltm.c</code>) in the source.</td>
+</tr>
+<tr>
+<td>Proto</td>
+<td>A compiled function prototype: instructions, constants, nested prototypes and debug data.</td>
+<td><code>Proto</code> in <code>lobject.h</code>.</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>A table reachable from C only, used to store values that libraries share.</td>
+<td><code>LUA_REGISTRYINDEX</code>.</td>
+</tr>
+<tr>
+<td>State</td>
+<td>One <code>lua_State</code> is a thread of execution; the <code>global_State</code> is shared by all threads of one VM.</td>
+<td>Many sources say &quot;state&quot; for the whole VM.</td>
+</tr>
+<tr>
+<td>TValue</td>
+<td>The tagged value: a type tag plus a payload.</td>
+<td></td>
+</tr>
+<tr>
+<td>Upvalue</td>
+<td>A variable of an enclosing function captured by a closure.</td>
+<td>Open while on the stack, closed after.</td>
+</tr>
+<tr>
+<td>Userdata</td>
+<td>A block of memory managed by Lua that C code gives a metatable.</td>
+<td>Full userdata, as opposed to light.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="key-decisions">Key decisions</h2>
 <p>No decision records exist for this snapshot. The source states a few principles in comments; they shape most changes. Details are in L3.</p>
 <ul>

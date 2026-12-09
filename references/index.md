@@ -12,7 +12,7 @@ Docs follow a wavelet model: progressive refinement, like image compression. Eac
 - **L2** (`L2-architecture.md`): CTO whiteboard. Tech stack, subsystems, data flow. Read before implementation work.
 - **L3** (`L3-modules.md`): Module deep dives. How each technical piece works. Read when working in a specific module.
 - **L4** (`L4-operations.md`): Operations. Git workflow, testing, dev setup, deployment, debugging. Read when you need process guidance.
-- **Glossary** (`Glossary.md`): Domain language. Should probably be read by all agents.
+- **Glossary** (`L2-architecture.md`, its `## Glossary` section): Domain language. Cross-cutting: should probably be read by all agents.
 - **ADRs** (`adr/`): Historical decision records. Read when asking "why not X?"
 
 <!-- Delete the Glossary and ADRs bullets if this project does not use them. -->
@@ -56,7 +56,8 @@ Every module has one row: its name, where it lives (a file, or a file with a sec
 | Subsystems | `L2-architecture.md#subsystems` (line 26) | {One sentence naming the three to seven major parts.} |
 | Data flow | `L2-architecture.md#data-flow` (line 32) | {One sentence on how data moves from its source to the user.} |
 | Data model | `L2-architecture.md#data-model` (line 44) | {One sentence naming the few entities someone needs on day one.} |
-| Key decisions | `L2-architecture.md#key-decisions` (line 50) | {One sentence on the big decisions.} |
+| Glossary | `L2-architecture.md#glossary` (line 50) | {One sentence on the domain words this project defines once, for team, docs and code.} |
+| Key decisions | `L2-architecture.md#key-decisions` (line 63) | {One sentence on the big decisions.} |
 
 <!-- pyramid:end L2-architecture -->
 
