@@ -191,13 +191,17 @@ They were written in a single session from one snapshot of each project; a pyram
 
 ## FAQ
 
+**Q: Does it measurably help? What about evals?**
+
+A: I tried, with small runs on [SlopCodeBench](https://www.scbench.ai/). On small projects the Pyramid cost 18 to 83 percent more and made no consistent difference to correctness; the code eroded a little less with it every time. Too few runs to call it a result. Where it pays off is the long haul: bigger projects, many sessions. The full answer is in the [article](https://dornhardt.com/writing/the-documentation-pyramid#what-about-evals).
+
 **Q: Is this cake?**
 
 A: No.
 
 ![Pyramid Layer Cake](images/pyramid-final-4.jpg)
 
-More questions, such as "won't this cost more tokens?", are answered in the [article](https://dornhardt.com/writing/the-documentation-pyramid).
+More background is in the [article](https://dornhardt.com/writing/the-documentation-pyramid).
 
 ## Like and subscribe! :)
 
